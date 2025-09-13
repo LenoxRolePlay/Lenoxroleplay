@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>لنوکس رول پلی</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --accent: #ff6a00; /* نارنجی */
+        --accent-dark: #e53935; /* قرمز */
+        --text: #222;
+        --card: #fff;
+        --muted: #666;
+        --hero-bg: url(""); /* <-- اگر بک‌گراند داری اینجا بذار */
+        --radius: 14px;
+        --glass: rgba(255, 255, 255, 0.85);
+      }
+            .bh4{
+        font-size: 30px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: #ff3c00cc;
+        backdrop-filter: blur(1000px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        border-bottom-right-radius: 30px;
+        border-bottom-left-radius:30px ;
+      }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 18px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo .mark {
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 30px;
+        box-shadow: 0 6px 18px rgba(229, 57, 53, 0.12),
+          0 2px 6px rgba(0, 0, 0, 0.06);
+      }
+      .logo .title {
+        display: flex;
+        flex-direction: column;
+      }
+      .logo .title .main {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .logo .title .sub {
+        font-size: 12px;
+        color: white;
+      }
+
+      /* hero */
+      .hero {
+        margin: 18px auto;
+        border-radius: 18px;
+        overflow: hidden;
+        background-image: var(--hero-bg);
+        background-size: cover;
+        background-position: center;
+        min-height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.15),
+          rgba(0, 0, 0, 0.25)
+        );
+      }
+      .hero-content {
+        position: relative;
+        color: #fff;
+        padding: 28px;
+        text-align: center;
+        z-index: 2;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 0.6px;
+      }
+      .hero p {
+        margin: 8px 0 0;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      /* channel buttons */
+      .channels {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        justify-content: center;
+      }
+      .chan {
+        background: linear-gradient(180deg, #fff, #fff);
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 10px 14px;
+        min-width: 180px;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+      }
+      .chan a {
+        text-decoration: none;
+        color: var(--accent-dark);
+        font-weight: 700;
+        display: block;
+        width: 100%;
+      }
+      .chan .icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      /* features */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 26px 0;
+      }
+      .card {
+        background: var(--card);
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .card .ic {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .card h4 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* IP box */
+      .ips {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+      .ipbox {
+        flex: 1;
+        min-width: 220px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px dashed rgba(0, 0, 0, 0.06);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.95)
+        );
+        text-align: center;
+      }
+      .ipbox b {
+        display: block;
+        font-size: 16px;
+      }
+      .ipbox .addr {
+        margin-top: 6px;
+        font-weight: 800;
+        color: var(--accent-dark);
+        font-size: 14px;
+      }
+
+      /* accordions */
+      .accordion {
+        margin: 16px 0;
+      }
+      .acc-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: var(--glass);
+        cursor: pointer;
+      }
+      .acc-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.32s ease;
+        padding: 0 14px;
+      }
+      .acc-content.open {
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        background: #fff;
+        margin-top: 10px;
+        max-height: 2000px;
+      }
+
+      /* small footer actions */
+      .small-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.445);
+        color: var(--accent-dark);
+        font-weight: 700;
+        text-align: center;
+        color:white;
+      }
+
+      /* install box (compact) */
+      .install {
+        font-size: 14px;
+        background: linear-gradient(180deg, #fff, #fff);
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        margin: 20px;
+      }
+      .install ol {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      footer {
+        padding: 26px 0 56px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      /* responsive */
+      @media (max-width: 640px) {
+        .logo .title .main {
+          font-size: 16px;
+        }
+        .hero {
+          min-height: 180px;
+        }
+        .chan {
+          min-width: 140px;
+        }
+      }
+
+
+      .font-family-s {
+        font-family: Shabnam;
+      }
+
+      .no-select {
+        user-select: none;
+      }
+
+      .footer-link {
+        text-decoration: none;
+        color: #000;
+      }
+
+      .footer-header {
+        border-bottom: 3px solid;
+        height: 35px;
+      }
+
+      .footer-link:hover {
+        color: rgb(42, 101, 89);
+      }
+    </style>
+    <!--      BootStrap CSS      -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.rtl.min.css"
+      integrity="sha384-LPvXVVAlyPoBSGkX8UddpctDks+1P4HG8MhT7/YwqHtJ40bstjzCqjj+VVVDhsCo"
+      crossorigin="anonymous"
+    />
+    <!-- icon cdn BootStrap online  -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body style="background-image: url('bg.jpg'); background-repeat: no-repeat ; background-size: cover; font-family: Shabnam;">
+    <header>
+      <div class="container">
+        <div class="topbar">
+          <div class="logo">
+            <div class="mark">L</div>
+            <div class="title">
+              <div class="main">لنوکس رول پلی</div>
+              <div class="sub">Lenox Role Play — تجربه‌ای متفاوت</div>
+            </div>
+          </div>
+          <nav style="display: flex; gap: 8px; align-items: center">
+            <a
+              class="btn ghost"
+              href="https://t.me/lenoxroleplay3/6"
+              target="_blank"
+              rel="noopener"
+              >فروم سرور</a
+            >
+
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <section
+          class="hero"
+          role="banner"
+          aria-label="هدر"
+          style="
+            background-image: url('bg.jpg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            border: skyblue;
+            border-style: solid;
+            border-width: 2px;
+          "
+        >
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1>به لنوکس رول پلی خوش آمدید</h1>
+            <p>
+              یک تجربهٔ امن، پایدار و هیجان‌انگیز در دنیای رول‌پلی — همراه با
+              تیم مدیریتی حرفه‌ای.
+            </p>
+          </div>
+        </section>
+
+        <!-- کانال‌ها -->
+        <section id="connect" style="text-align: center; margin-top: 12px">
+          <div class="channels">
+            <div class="chan">
+              <a
+                href="https://t.me/LenoxRolePlay2"
+                target="_blank"
+                rel="noopener"
+                >کانال گتو</a
+              >
+            </div>
+            <div class="chan">
+              <a
+                href="https://t.me/LenoxRolePlay"
+                target="_blank"
+                rel="noopener"
+                >کانال اطلاع‌رسانی</a
+              >
+            </div>
+            <div class="chan">
+              <a
+                href="https://t.me/LenoxRolePlay1"
+                target="_blank"
+                rel="noopener"
+                >کانال دولت</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- شعار -->
+        <section style="margin-top: 20px">
+          <div style="text-align: center">
+            <h3 style="margin: 0 0 6px; color: white">
+              ما تیم مدیریت لنوکس رول پلی
+            </h3>
+            <p style="margin: 0; color: var(--muted); color: white">
+              عاشق زندگی هستیم و عاشق بازی کردن و می‌دانیم شمایی که در مجموعهٔ
+              سرور ما بازی می‌کنید چه چیزی می‌خواهید.
+            </p>
+          </div>
+        </section>
+
+        <!-- چرا لنوکس -->
+        <section style="margin-top: 20px">
+          <h3 style="margin: 0 0 12px; color: white; text-align: center; padding-top: 60px; padding-bottom: 40px;">چرا لنوکس رول پلی</h3>
+          <div class="features" style="text-align: center;">
+            <div class="card">
+              <div class="ic">🔒</div>
+              <div>
+                <h4 style="font-size: 18px; font-weight: bold;">امنیت بالا</h4>
+                <p>سروری امن با تنظیمات ضدتقلب و حفظ حریم کاربران.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ic">🛡️</div>
+              <div>
+                <h4 style="font-size: 18px; font-weight: bold;">تیم مدیریت قوی</h4>
+                <p>مدیریت فعال و پاسخگو برای حل مشکلات و نظارت روی رول‌پلی.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ic">⚙️</div>
+              <div>
+                <h4 style="font-size: 18px; font-weight: bold;">گیم مود فیکس</h4>
+                <p>گیم‌مود پایدار، بهینه و بدون باگ‌های پایه‌ای.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ic">🔀</div>
+              <div>
+                <h4 style="font-size: 18px; font-weight: bold;">دو نسخه RP و RPG</h4>
+                <p>موج‌های مختلف بازی — RP کلاسیک و بخش RPG ویژه.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ic">⏱️</div>
+              <div>
+                <h4 style="font-size: 18px; font-weight: bold;">پشتیبانی ۲۴ ساعته</h4>
+                <p>تیم پشتیبانی آمادهٔ کمک‌رسانی در هر ساعت.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ic">✨</div>
+              <div>
+                <h4 style="font-size: 18px; font-weight: bold;">فضای خاص و لذت‌بخش</h4>
+                <p>محیطی با تمرکز روی تجربهٔ واقعی و لذت بازی.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- IP -->
+        <section style="margin-top: 10px">
+          <h3 style="margin: 0 0 10px; color: white; text-align: center; padding-bottom: 20px; padding-top: 50px;">آی‌پی‌های سرور</h3>
+          <div class="ips">
+            <div class="ipbox">
+              <div>آی‌پی سرور اصلی ما</div>
+              <div class="addr">5.57.39.223:5555</div>
+            </div>
+            <div class="ipbox">
+              <div>آی‌پی سرور آرپی‌جی ما</div>
+              <div class="addr">5.57.39.223:5555</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- قوانین -->
+        <section style="margin-top: 6px">
+          <h3 style="margin: 0 0 10px; color: white; text-align: center; padding-top: 30px;">قوانین</h3>
+            <section class="">
+              <div class="container">
+                <div class="row align-items-center justify-content-center">
+                  <div class="col-md-12">
+                    <div
+                      class="accordion mt-5 border border-3 border-dark rounded rounded-5"
+                      id="accordion-aboutus"
+                    >
+                      <div
+                        class="accordion-item border border-1 border-dark rounded rounded-5 m-2"
+                      >
+                        <h2 class="accordion-header">
+                          <button
+                            class="accordion-button fw-bold fs-6"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#panelsStayOpen-collapse1"
+                            aria-expanded="true"
+                            aria-controls="panelsStayOpen-collapse1"
+                          >
+                            قوانین گتو
+                          </button>
+                        </h2>
+                        <div
+                          id="panelsStayOpen-collapse1"
+                          class="accordion-collapse collapse "
+                        >
+                          <div class="accordion-body">
+                            قوانین گتو<br>1. قوانین پایه احترام به پلیرها و ادمین‌ها
+                            واجبه. فحش خانوادگی، نژادپرستی یا تهدید IRL = بن
+                            دائمی. تبلیغ سرور دیگر = بن دائمی. استفاده از چیت،
+                            هک و مود غیرمجاز = بن دائمی.<br> 2. قوانین اسلحه
+                            (Weapon Rules) در گتو فقط این اسلحه‌ها مجازن: ∆
+                            AK-47 ∆ Desert Eagle (Deagle) استفاده از هر اسلحه
+                            دیگه مثل M4، MP5، Sniper، RPG و … = ممنوع. شاتگان
+                            فقط در رول پلی‌های خاص (مثل گروگان‌گیری یا دفاع از
+                            خانه) با اجازه ادمین مجازه. اسپری و مشعل فقط برای
+                            رول پلی خیابونی (گرافیتی، ترسوندن دشمن) مجازه، نه
+                            برای جنگ. خودکشی در وار برای کیل نشدن ادمین جیل به
+                            همراه دارد.<br> 3. قوانین درگیری (War Rules) شروع
+                            درگیری باید دلیل منطقی داشته باشه (مثل دعوا سر مواد
+                            یا حمله به محله). ورود افراد غیرعضو به وسط درگیری =
+                            کیک / بن. بعد از مرگ طبق NLR باید یادت بره چه کسی
+                            تورو کشته. اسپاون کیل یا کمپ روی محله دشمن = ممنوع.
+                            <br> 4. قوانین گنگ‌ها هر گنگ باید لیدر و رنگ لباس
+                            مشخص داشته باشه. اعضا فقط مجاز به استفاده از
+                            اسکین‌های خیابونی و گنگ هستن. خرید و فروش مواد و
+                            اسلحه باید با سناریوی رول پلی باشه. گروگان‌گیری یا
+                            سرقت باید حداقل ۳ عضو فعال از گنگ حضور داشته باشن.
+                            <br> 5. قوانین محله‌ها (Turf / Hood) هر گنگ حق داره
+                            محله مشخص خودش داشته باشه. حمله به Turf دشمن فقط با
+                            هماهنگی ادمین و رول پلی قوی مجازه. در Turf War فقط
+                            AK-47 و Deagle مجازه. استفاده از وسیله نقلیه سنگین
+                            (تانک، هلیکوپتر جنگی و …) = ممنوع.
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="accordion-item border border-1 border-dark rounded rounded-5 m-2"
+                      >
+                        <h2 class="accordion-header">
+                          <button
+                            style="color: #000;"
+                            class="accordion-button collapsed fw-bold fs-6"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#panelsStayOpen-collapse2"
+                            aria-expanded="false"
+                            aria-controls="panelsStayOpen-collapse2"
+                          >
+                            قوانین دولت 
+                          </button>
+                        </h2>
+                        <div
+                          id="panelsStayOpen-collapse2"
+                          class="accordion-collapse collapse"
+                        >
+                          <div class="accordion-body">
+                            هیچ پلیر دولتی حق ورود به زون های گتو را ندارند جز ( مدیک ' نوپو
+                ) <br> اگر شخص کارمند دولتی ( نوپو ) در حین وار داخل زون برود و
+                پلیر را درحال وار زدن دستگیر و جیل کند از فکشن دولتی خود
+                کیک/وارن میگیرد <br> اگر کارمند ( LSPD ) در حین انجام عملیات خود
+                به پلیری بدون اخطار وانتد بدهد وارن میگیرد <br> هیچ کارمند دولتی
+                حق دخالت در ماموریت همکار خود را ندارد <br> اگر کارمند دولتی به
+                پلیر توهین یا فحش 18+ بدهد از فکشن خود کیک-وارن-Mute <br> اگر
+                کارمند دولتی ( مدیک ) در حین انجام دادن وظایف خود بدون اجازه
+                لیدر یا ساب لیدر ماشین فکشن را بردارد وارن میگیرد <br> هیچ کارمند
+                دولتی حق ندارد درخواست رنک و یا پول کند خود شخص لیدر اگر از
+                کارمند خود راضی باشد به آن کارمند رنک/جوایز نقدی میدهد <br> اگر
+                شهروند/پلیر تازه وارد شهر شده باشد پلیر دولتی حق راهنمایی و کمک
+                کردن به پلیر تازه وارد را بر عهد خود دارد <br> اگر کارمند دولتی
+                از پلیر های دیگر سرور تقاضای پول کند وارن میگیرد <br> اگر کارمند
+                دولتی پلیری را تهدید کند وارن میگیرد
+                          </div>
+                        </div>
+                      </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- نصب (مادر جمع جور) -->
+        <section style="margin-top: 12px">
+          <h3 style="margin: 0 0 8px; color: white; text-align: center;padding-bottom: 15px;">
+            شروع زندگی مجازی — آموزش نصب (خلاصه و کامل)
+          </h3>
+          <div class="install">
+            <ol>
+              <li>
+                در گوگل‌پلی یا مرورگر عبارت <b>"SAMP"</b> را جستجو و لانچر مناسب
+                را دانلود کنید.
+              </li>
+              <li>
+                لانچر را اجرا کنید و همهٔ دسترسی‌ها را بدهید. در صورت نیاز نسخهٔ
+                داخل‌برنامه‌ای را نصب کنید.
+              </li>
+              <li>
+                در لانچر به تب <b>Server</b> بروید، سپس <b>Favorites</b> را
+                انتخاب و <b>Add Server</b> بزنید.
+              </li>
+              <li>
+                آی‌پی سرور را وارد کنید: <code>5.57.39.223:5555</code> سپس وارد
+                سرور شوید.
+              </li>
+              <li>
+                یک نام RP انتخاب کنید (مثال: <i>Ali_Vetzoset</i>)، سپس Play. در
+                مراحل اولیه رمز عبور و دعوت را می‌توانید Skip بزنید.
+              </li>
+              <li>
+                جنسیت و اسکین را انتخاب کنید و وارد شهر شوید. در مشکلات با
+                پشتیبانی در تماس باشید.
+              </li>
+            </ol>
+            <div style="margin-top: 8px; color: var(--muted); font-size: 13px">
+              پیشنهاد: نسخهٔ ~900 مگابایتی مناسب و سبک‌تر است.
+            </div>
+          </div>
+        </section>
+
+        <!-- پشتیبانی و فروشگاه -->
+        <section
+          style="
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <a
+            style="color: white; border-color: skyblue; border-width: 2px; border-style: solid;"
+            class="btn"
+            href="https://t.me/LenoxRP"
+            target="_blank"
+            rel="noopener"
+            >ارتباط با پشتیبانی</a
+          >
+          <a
+          style="color: white; border-color: skyblue; border-width: 2px; border-style: solid;"
+            class="btn"
+            href="https://t.me/Lenoxsoph"
+            target="_blank"
+            rel="noopener"
+            >فروشگاه سرور</a
+          >
+        </section>
+
+        <!-- footer -->
+        <footer style="margin-top: 26px; color: white">
+          <div style="max-width: 760px; margin: 0 auto">
+            <div style="font-weight: 700; margin-bottom: 6px">
+              با تشکر — تیم مدیریت لنوکس رول پلی
+            </div>
+            <div style="color: white">
+              تمامی حقوق برای لنوکس رول پلی محفوظ است.
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      // آکاردئون ساده
+      document.querySelectorAll(".acc-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-target");
+          const el = document.getElementById(target);
+          if (!el) return;
+          const open = el.classList.contains("open");
+          // close others
+          document.querySelectorAll(".acc-content.open").forEach((c) => {
+            if (c !== el) c.classList.remove("open");
+          });
+          if (open) {
+            el.classList.remove("open");
+          } else {
+            el.classList.add("open");
+            // smooth scroll to opened content on small screens
+            setTimeout(() => {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 160);
+          }
+        });
+      });
+
+      // enable top anchor button to scroll
+      document.querySelectorAll('a[href="#connect"]').forEach((a) => {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          document
+            .getElementById("connect")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // برای جایگزینی بک‌گراند: کاربر می‌تواند CSS variable --hero-bg را در بالا تغییر دهد.
+    </script>
+  </body>
+</html>
